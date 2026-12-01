@@ -1,0 +1,17 @@
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+*.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key

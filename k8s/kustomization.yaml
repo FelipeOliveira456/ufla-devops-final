@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: auth
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - api-deployment.yaml
+  - api-service.yaml
+  - api-ingress.yaml
+images:
+  - name: ghcr.io/felipeoliveira456/auth-service
+    newName: ghcr.io/felipeoliveira456/auth-service
+    newTag: latest
