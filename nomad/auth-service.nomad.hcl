@@ -1,7 +1,9 @@
 # Job do Nomad para o Auth Service: API + PostgreSQL.
 #
 # Um unico grupo com duas tasks (driver docker): PostgreSQL (postgres) e a API.
-# Em rede "host" as tasks do grupo se enxergam por 127.0.0.1. O postgres e um
+# Os containers usam a rede do host (network_mode = "host"), entao a API fala
+# com o banco em 127.0.0.1. As duas portas sao dinamicas, para nao colidir com
+# um PostgreSQL ou outro servico que ja exista na maquina. O postgres e um
 # sidecar de prestart: sobe antes da API.
 #
 # Uso:
@@ -43,9 +45,7 @@ job "auth-service" {
       mode = "host"
 
       port "http" {}
-      port "pg" {
-        static = 5432
-      }
+      port "pg" {}
     }
 
     restart {
@@ -64,8 +64,9 @@ job "auth-service" {
       }
 
       config {
-        image = "postgres:16-alpine"
-        ports = ["pg"]
+        image        = "postgres:16-alpine"
+        network_mode = "host"
+        args         = ["-p", "${NOMAD_PORT_pg}"]
       }
 
       env {
@@ -96,14 +97,14 @@ job "auth-service" {
 
       config {
         image      = var.imagem
-        force_pull = false
-        ports      = ["http"]
+        force_pull   = false
+        network_mode = "host"
         command    = "uvicorn"
         args       = ["app:api", "--host", "0.0.0.0", "--port", "${NOMAD_PORT_http}"]
       }
 
       env {
-        DATABASE_URL = "postgresql://postgres:${var.postgres_password}@127.0.0.1:5432/auth"
+        DATABASE_URL = "postgresql://postgres:${var.postgres_password}@127.0.0.1:${NOMAD_PORT_pg}/auth"
         JWT_SECRET   = var.jwt_secret
         TOKEN_TTL    = "3600"
       }
