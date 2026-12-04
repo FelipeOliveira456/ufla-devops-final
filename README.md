@@ -4,7 +4,7 @@ Microsserviço simples de **autenticação**, em **Python / FastAPI**, com pipel
 de **CI/CD no GitHub Actions**, deploy em **Kubernetes** (no pipeline) e job do
 **Nomad** (executado localmente).
 
-Autores: Felipe Geraldo de Oliveira e Dominic.
+Autores: Felipe Geraldo de Oliveira (202310174) e Dominic Laércio Braz Dias (202110161).
 
 ## O que o serviço faz
 
